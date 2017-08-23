@@ -18,3 +18,27 @@ function() {alert('something');}() //not working as function is not evalutaed
 
 (function(name) {alert(name);})('ranjan')
 ```
+
+
+# Module Pattern
+* It also keeps things very simple and easy to read and use.
+* Uses Objects in a very nice way, and doesn’t bloat your code with repetitive this and prototype declarations.
+
+### Creating a module
+* It uses IIFE (Immediately Invoked Function Expression)in which function create new scope
+* we need to namespace our code so that we can access any methods we return.
+```
+var Module = (function () {
+  // code
+})();
+```
+* doesn’t strictly have private methods, but we can create a working equivalent.
+
+### Private Method
+```
+var Module = (function() {
+  var privateMethod = function() {
+
+  }
+})();
+```
