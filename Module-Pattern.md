@@ -42,3 +42,114 @@ var Module = (function() {
   }
 })();
 ```
+
+### Understanding return
+* Modules will use return and return an Object
+* Method that bound to module can be accessed using Module namespace
+```
+var Module = (function() {
+  //code
+  return {
+    publicMethod: function() {
+
+    }
+  }
+})();
+
+//we can call public method as
+Module.publicMethod();
+```
+```
+var Module = (function() {
+  var privateMethod = function() {}
+  return {
+    publicMethod1: function() {},
+    publicMethod2: function() {},
+    publicMethod3: function() {}
+  }
+})();
+```
+
+### Locally scoped object literal
+```
+var Module = (function() {
+  //locally scoped object 
+  var myObject = {};
+
+  //declared with var, private method
+  var someMethod1 = function() {}
+
+  //declared with locally scoped object
+  myObject.someMethod2 = function() {}
+
+  return myObject;
+})();
+```
+
+### Stacked locally scoped object literal
+```
+var Module = (function() {
+  var privateMethod = function() {}
+
+  var MyObject = {
+    publicMehtod1: function() {},
+    publicMethod2: function() {}
+  }
+
+  return MyObject;
+})();
+```
+
+### Revealing Module Pattern
+* One of neat variant
+```
+var Module = (function() {
+  var privateMethod = function() {};
+  
+  var someMethod = function() {};
+
+  var anotherMethod = function() {};
+
+  return {
+    someMethod: someMethod,
+    anotherMehtod: anotherMethod
+  }
+})();
+```
+
+### Extending Module
+* Suppose we have a module name -> Module, and want to create a new module ModuleNew and add some function to the existing module
+```
+//Module
+var Module = (function() {
+  var privateFunction = function() {}
+
+  var someFunction = function() {}
+
+  var anotherFunction = function() {}
+
+  return {
+    someFunction: someFunction,
+    anotherFunction: anotherFunction
+  }
+})();
+
+var ModuleNew = (function(Module) {
+  Module.newFunction = function() {}
+  return Module;
+})(Module || {});
+```
+
+### Private Naming convention
+```
+var Module = (function() {
+  var _privateMethod = function() {}
+
+  var publicMethod = function() {
+    _privateMethod();
+  }
+  return {
+    publicMethod: publicMethod
+  }
+})();
+```
